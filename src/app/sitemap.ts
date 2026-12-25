@@ -1,14 +1,7 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://masazesara.cz";
+import { servicePages, site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        {
-            url: baseUrl,
-            lastModified: new Date(),
-            changeFrequency: "monthly" as const,
-            priority: 1,
-        },
-    ];
+    const paths = ["", ...Object.values(servicePages).map((page) => page.path)];
+    return paths.map((path) => ({ url: `${site.url}${path}`, lastModified: new Date() }));
 }

@@ -1,57 +1,37 @@
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { BookLink, CallLink } from "@/components/ui/Actions";
+import photo from "@/images/studio.webp";
 
 export function Hero() {
     return (
-        <section className="relative h-[90vh] flex items-center justify-center overflow-hidden bg-[#3E2723]">
-            {/* Background with overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-[#3E2723]/60 z-10" />
+        <section className="bg-linen">
+            <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-y-6 pt-2 pb-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-x-14 lg:pt-10 lg:pb-24">
+                {/* On short phones the photo gives way so the buttons stay in the first view. */}
+                <div className="relative aspect-4/3 max-h-[max(10rem,100svh-27rem)] w-full overflow-hidden rounded-3xl shadow-[0_24px_48px_-24px_rgb(46_42_32/0.45)] lg:order-last lg:max-h-none">
+                    <Image
+                        src={photo}
+                        alt="Studio Sára: masážní lehátko s dřevěnými nástroji, dřevěné obložení, krb a dvě křesla"
+                        fill
+                        preload
+                        fetchPriority="high"
+                        sizes="(min-width: 80rem) 38rem, (min-width: 64rem) 50vw, 92vw"
+                        className="object-cover object-[50%_70%] motion-safe:animate-settle"
+                    />
+                </div>
 
-            {/* Background Image */}
-            <Image
-                src="/images/IMG_5429.JPG.png"
-                alt="Relaxační prostředí studia Masáže Sára v Jaroměřicích nad Rokytnou - dřevěný interiér s masážním stolem"
-                fill
-                priority
-                className="object-cover object-center z-0"
-                sizes="100vw"
-            />
-
-            <div className="container relative z-20 px-6 text-center text-cream">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                >
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight">
-                        Relaxace a styl <br />
-                        <span className="text-wood-light italic">pod jednou střechou</span>
+                <div>
+                    <h1 className="text-display max-lg:max-w-[17ch]">
+                        Masáže a&nbsp;maderoterapie v&nbsp;Jaroměřicích nad&nbsp;Rokytnou
                     </h1>
-                    <p className="text-lg md:text-xl text-wood-light/90 max-w-2xl mx-auto mb-10">
-                        Profesionální maderoterapie a precizní stříhání pro celou rodinu.
-                        Navštivte nás v dřevěném ráji v Jaroměřicích nad Rokytnou.
+                    <p className="mt-4 max-w-[42ch] text-lead text-ink-soft lg:mt-6">
+                        Přijďte si odpočinout do studia obloženého dřevem. Nabízíme i&nbsp;stříhání
+                        a&nbsp;manikúru.
                     </p>
-
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link
-                            href="#masaze"
-                            className="bg-wood-light text-wood-dark px-8 py-3 rounded-full font-semibold hover:bg-white transition-all transform hover:scale-105"
-                            aria-label="Přejít na sekci Masáže a Maderoterapie"
-                        >
-                            Maderoterapie
-                        </Link>
-                        <Link
-                            href="#holicstvi"
-                            className="border-2 border-wood-light text-wood-light px-8 py-3 rounded-full font-semibold hover:bg-wood-light hover:text-wood-dark transition-all transform hover:scale-105"
-                            aria-label="Přejít na sekci Kadeřnictví"
-                        >
-                            Kadeřnictví
-                        </Link>
+                    <div id="hero-akce" className="mt-6 flex flex-wrap gap-3 lg:mt-9">
+                        <BookLink className="grow sm:grow-0" />
+                        <CallLink className="grow sm:grow-0" />
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

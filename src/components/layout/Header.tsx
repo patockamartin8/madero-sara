@@ -1,87 +1,82 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { navLinks, site } from "@/data/site";
 
 export function Header() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
+    const [open, setOpen] = useState(false);
+    const pathname = usePathname();
+    const toggle = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
+        if (!open) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            setOpen(false);
+            toggle.current?.focus();
         };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    const navLinks = [
-        { href: "#masaze", label: "Masáže a Maderoterapie" },
-        { href: "#maderoterapie", label: "Ceník" },
-        { href: "#holicstvi", label: "Kadeřnictví" },
-        { href: "#kontakt", label: "Kontakt" },
-    ];
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [open]);
 
     return (
-        <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-cream/90 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
-                }`}
-        >
-            <div className="container mx-auto px-6 flex justify-between items-center">
-                <Link href="/" className={`text-2xl font-serif font-bold transition-colors ${scrolled ? "text-wood-dark" : "text-cream"}`} aria-label="Masáže Sára - návrat na úvodní stránku">
-                    Sára Patočková
-                </Link>
+        <header className="relative z-30 bg-linen lg:sticky lg:top-0">
+            <div className="wrap flex min-h-16 flex-wrap items-center justify-between gap-x-6 lg:min-h-20">
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full link also scrolls to the top */}
+                <a href="/" className="-my-1 py-2.5 text-xl font-semibold tracking-tight lg:text-2xl">
+                    {site.name}
+                </a>
 
-                {/* Desktop Nav */}
-                <nav className="hidden md:flex gap-8" aria-label="Hlavní navigace">
+                <nav aria-label="Hlavní navigace" className="hidden gap-9 lg:flex">
                     {navLinks.map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
-                            className={`transition-colors font-medium hover:text-wood-medium ${scrolled ? "text-wood-dark" : "text-cream"}`}
+                            aria-current={link.href === pathname ? "page" : undefined}
+                            className="py-3 font-medium underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:decoration-honey-deep aria-[current=page]:decoration-honey-deep"
                         >
                             {link.label}
                         </Link>
                     ))}
                 </nav>
 
-                {/* Mobile Menu Button */}
                 <button
-                    className={`md:hidden transition-colors ${scrolled ? "text-wood-dark" : "text-cream"}`}
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? "Zavřít menu" : "Otevřít menu"}
-                    aria-expanded={isOpen}
+                    ref={toggle}
+                    type="button"
+                    onClick={() => setOpen((value) => !value)}
+                    aria-expanded={open}
+                    aria-controls="mobilni-menu"
+                    className="-mr-3 inline-flex min-h-12 items-center gap-2 px-3 font-medium lg:hidden"
                 >
-                    {isOpen ? <X size={28} /> : <Menu size={28} />}
+                    {open ? "Zavřít" : "Menu"}
+                    {open ? <X aria-hidden size={22} /> : <Menu aria-hidden size={22} />}
                 </button>
             </div>
 
-            {/* Mobile Nav */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-cream border-t border-wood-light overflow-hidden"
-                    >
-                        <nav className="flex flex-col p-6 gap-4" aria-label="Mobilní navigace">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    onClick={() => setIsOpen(false)}
-                                    className="text-wood-dark text-lg font-medium"
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </nav>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <nav
+                id="mobilni-menu"
+                aria-label="Mobilní navigace"
+                hidden={!open}
+                className="absolute inset-x-0 top-full bg-linen pb-6 shadow-[0_24px_32px_-20px_rgb(46_42_32/0.35)] lg:hidden"
+            >
+                <ul className="wrap">
+                    {navLinks.map((link) => (
+                        <li key={link.href}>
+                            <Link
+                                href={link.href}
+                                aria-current={link.href === pathname ? "page" : undefined}
+                                onClick={() => setOpen(false)}
+                                className="flex min-h-14 items-center text-2xl font-medium underline decoration-transparent decoration-2 underline-offset-8 aria-[current=page]:decoration-honey-deep"
+                            >
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
         </header>
     );
 }
