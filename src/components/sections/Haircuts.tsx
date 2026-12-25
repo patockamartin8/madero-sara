@@ -20,10 +20,10 @@ export function Haircuts() {
                         </Link>
                     </div>
                     <div className="order-last flex flex-wrap gap-3 lg:mt-9">
-                        <CallLink variant="primary" className="grow sm:grow-0">
+                        <CallLink variant="primary" className="grow max-sm:px-4 sm:grow-0">
                             {servicePages.haircuts.order}
                         </CallLink>
-                        <EmailLink variant="onDark" className="grow sm:grow-0" />
+                        <EmailLink variant="onDark" className="grow max-sm:px-4 sm:grow-0" />
                     </div>
                 </div>
                 <ul className="grid gap-6 self-center text-xl leading-snug font-medium lg:gap-8 lg:text-3xl">

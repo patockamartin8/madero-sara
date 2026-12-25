@@ -29,10 +29,10 @@ export function Nails() {
                     ))}
                 </ul>
                 <div className="mt-10 flex flex-wrap items-center gap-3 lg:mt-16">
-                    <CallLink variant="primary" className="grow sm:grow-0">
+                    <CallLink variant="primary" className="grow max-sm:px-4 sm:grow-0">
                         {servicePages.nails.order}
                     </CallLink>
-                    <EmailLink className="grow sm:grow-0" />
+                    <EmailLink className="grow max-sm:px-4 sm:grow-0" />
                     <Link
                         href={servicePages.nails.path}
                         className="inline-flex min-h-12 items-center text-lg font-semibold underline decoration-honey-deep decoration-2 underline-offset-8 transition-colors hover:text-sage max-sm:w-full sm:ml-4"

@@ -109,7 +109,7 @@
 }
 
 @utility section {
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(3rem, 9vw, 8rem);
 }
 
 /* Light ring on the dark sage sections. */

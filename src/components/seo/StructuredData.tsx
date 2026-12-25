@@ -64,7 +64,7 @@ export function StructuredData() {
                         catalog("Manikúra a gel lak", servicePages.nails.path, nailCare),
                     ],
                 },
-                sameAs: [site.notino],
+                sameAs: [site.notino, site.instagram.href],
             },
         ],
     };

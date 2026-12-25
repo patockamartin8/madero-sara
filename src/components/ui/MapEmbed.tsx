@@ -12,7 +12,7 @@ export function MapEmbed() {
     const [loaded, setLoaded] = useState(false);
 
     return (
-        <div className="grid min-h-72 place-items-center overflow-hidden rounded-3xl bg-[#e4d5b9] lg:min-h-[28rem]">
+        <div className="grid min-h-44 place-items-center overflow-hidden rounded-3xl bg-[#e4d5b9] lg:min-h-[28rem]">
             {loaded ? (
                 <iframe
                     src={src}
