@@ -1,6 +1,6 @@
 import { bindShortWords } from "@/data/site";
 
-/** Two short answers side by side, shown above "Než přijdete" on the service pages. */
+/** Short answers two in a row, shown above "Než přijdete" on the service pages. */
 export function Notes({ notes }: { notes: { title: string; text: string }[] }) {
     return (
         <section className="section pb-0">

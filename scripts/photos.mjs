@@ -8,7 +8,14 @@ import sharp from "sharp";
 
 const photos = [
     { source: "studio.jpg", crop: [195, 180, 3700, 2775], size: [2400, 1800], out: "src/images/studio.webp" },
-    { source: "studio.jpg", crop: [1180, 1345, 1240, 930], out: "src/images/drevene-nastroje.webp" },
+    { source: "studio.jpg", crop: [0, 0, 4032, 3024], size: [1600, 1200], out: "src/images/studio-cele.webp" },
+    {
+        // Already cut so that only Sára and her tools stay, the client is not shown.
+        source: "sara.jpg",
+        crop: [0, 0, 636, 848],
+        out: "src/images/sara.webp",
+        look: { lift: 0.8, saturation: 0.72, tint: 0.3, glow: 0.12 }, // daylight, strong colours
+    },
     { source: "studio.jpg", crop: [195, 930, 3700, 1942], size: [1200, 630], out: "public/images/og-image.jpg" },
 ];
 
@@ -37,7 +44,8 @@ const ramp = Array.from({ length: 256 }, (_, level) => {
     return rgb(a).map((value, i) => mix(value, rgb(b)[i], (l - from) / (to - from)));
 });
 
-async function render({ source, crop: [left, top, width, height], out, size }) {
+async function render({ source, crop: [left, top, width, height], out, size, look: own }) {
+    const { lift, saturation, tint, glow: glowOpacity } = { ...look, ...own };
     const [outWidth, outHeight] = size ?? [width, height];
     const { data, info } = await sharp(`assets/source/${source}`)
         .extract({ left, top, width, height })
@@ -47,16 +55,16 @@ async function render({ source, crop: [left, top, width, height], out, size }) {
         .toBuffer({ resolveWithObject: true });
 
     for (let i = 0; i < data.length; i += 3) {
-        const pixel = [0, 1, 2].map((c) => 255 * (data[i + c] / 255) ** look.lift);
+        const pixel = [0, 1, 2].map((c) => 255 * (data[i + c] / 255) ** lift);
         const light = 0.299 * pixel[0] + 0.587 * pixel[1] + 0.114 * pixel[2];
         const tone = ramp[Math.round(light)];
         for (let c = 0; c < 3; c++) {
-            data[i + c] = mix(mix(light, pixel[c], look.saturation), tone[c], look.tint);
+            data[i + c] = mix(mix(light, pixel[c], saturation), tone[c], tint);
         }
     }
 
     const graded = await sharp(data, { raw: info }).png({ compressionLevel: 1 }).toBuffer();
-    const glow = await sharp(graded).blur(outWidth / 45).ensureAlpha(look.glow).png({ compressionLevel: 1 }).toBuffer();
+    const glow = await sharp(graded).blur(outWidth / 45).ensureAlpha(glowOpacity).png({ compressionLevel: 1 }).toBuffer();
     const lit = await sharp(graded).composite([{ input: glow, blend: "screen" }]).png({ compressionLevel: 1 }).toBuffer();
 
     let image = sharp(lit).removeAlpha();

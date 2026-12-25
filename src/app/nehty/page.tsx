@@ -10,7 +10,7 @@ const [manicure, gelPolish] = nailCare;
 export const metadata = pageMetadata({
     path: servicePages.nails.path,
     title: "Manikúra a gel lak Jaroměřice nad Rokytnou",
-    description: `Nehty v Jaroměřicích nad Rokytnou: kombinovaná přístrojová manikúra za ${manicure.price} Kč, s gel lakem za ${gelPolish.price} Kč. Starý gel lak odstraníme zdarma. Termíny po domluvě.`,
+    description: `Nehty v Jaroměřicích nad Rokytnou: kombinovaná přístrojová manikúra za ${manicure.price} Kč, s gel lakem za ${gelPolish.price} Kč. Starý gel lak odstraním zdarma. Termíny po domluvě.`,
 });
 
 export default function NailsPage() {
@@ -18,7 +18,7 @@ export default function NailsPage() {
         <>
             <ServiceOpening
                 title={<>Manikúra a&nbsp;gel lak v&nbsp;Jaroměřicích nad&nbsp;Rokytnou</>}
-                lead={<>Upravené nehty s&nbsp;gel lakem i&nbsp;bez něj. Starý materiál odstraníme zdarma.</>}
+                lead={<>Upravené nehty s&nbsp;gel lakem i&nbsp;bez něj. Starý materiál odstraním zdarma.</>}
                 order={servicePages.nails.order}
                 services={nailCare}
             />
@@ -30,7 +30,7 @@ export default function NailsPage() {
                     },
                     {
                         title: "Máte na nehtech starý gel lak?",
-                        text: "Nemusíte ho odstraňovat doma. Řekněte nám o něm při objednání, ať na to počítáme s časem.",
+                        text: "Nemusíte ho odstraňovat doma. Řekněte mi o něm při objednání, ať si na něj nechám čas.",
                     },
                 ]}
             />

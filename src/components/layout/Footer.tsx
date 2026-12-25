@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, site } from "@/data/site";
+import { footerLinks, site } from "@/data/site";
 
 export function Footer() {
     return (
@@ -13,7 +13,7 @@ export function Footer() {
                 </div>
                 <nav aria-label="Navigace v patičce">
                     <ul className="grid grid-cols-2 gap-x-8 lg:flex">
-                        {navLinks.map((link) => (
+                        {footerLinks.map((link) => (
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
