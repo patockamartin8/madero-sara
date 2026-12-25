@@ -1,11 +1,10 @@
 import Image from "next/image";
-import photo from "@/images/drevene-nastroje.webp";
+import Link from "next/link";
+import { BookLink } from "@/components/ui/Actions";
+import { formatMinutes, formatPrice, servicePages, treatments } from "@/data/site";
+import photo from "@/images/studio-cele.webp";
 
-const benefits = [
-    "Zaměřuje se na projevy celulitidy",
-    "Tvaruje postavu a zpevňuje kůži",
-    "Rozproudí lymfatický systém",
-];
+const { minutes, price } = treatments.maderotherapy;
 
 export function Maderotherapy() {
     return (
@@ -14,7 +13,7 @@ export function Maderotherapy() {
                 <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
                     <Image
                         src={photo}
-                        alt="Dřevěné zvony, ozubené válečky a sloupek lávových kamenů na masážním lehátku"
+                        alt="Celé studio: masážní lehátko s dřevěnými nástroji, okno, krb a dvě křesla"
                         fill
                         sizes="(min-width: 80rem) 38rem, (min-width: 48rem) 50vw, 92vw"
                         className="object-cover"
@@ -23,13 +22,21 @@ export function Maderotherapy() {
                 <div>
                     <h2 className="text-title">Maderoterapie je masáž dřevěnými nástroji</h2>
                     <p className="mt-5 max-w-[46ch] text-lead text-ink-soft">
-                        Pracujeme se zvony a&nbsp;válečky a&nbsp;kombinujeme klasickou a&nbsp;brazilskou techniku.
+                        Pracuji se zvony a&nbsp;válečky a&nbsp;kombinuji klasickou a&nbsp;brazilskou techniku.
+                        Zaměřuji se hlavně na projevy celulitidy.
                     </p>
-                    <ul className="mt-8 grid gap-4 text-xl leading-snug font-medium">
-                        {benefits.map((benefit) => (
-                            <li key={benefit}>{benefit}</li>
-                        ))}
-                    </ul>
+                    <p className="mt-6 text-2xl font-semibold tracking-tight tabular-nums lg:text-3xl">
+                        {formatMinutes(minutes)} za {formatPrice(price)}
+                    </p>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-8">
+                        <BookLink className="grow sm:grow-0" />
+                        <Link
+                            href={servicePages.maderotherapy.path}
+                            className="inline-flex min-h-12 items-center text-lg font-semibold underline decoration-honey-deep decoration-2 underline-offset-8 transition-colors hover:text-sage max-sm:w-full"
+                        >
+                            Více o&nbsp;maderoterapii
+                        </Link>
+                    </div>
                 </div>
             </div>
         </section>

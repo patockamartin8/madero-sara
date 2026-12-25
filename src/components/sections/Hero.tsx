@@ -24,8 +24,7 @@ export function Hero() {
                         Masáže a&nbsp;maderoterapie v&nbsp;Jaroměřicích nad&nbsp;Rokytnou
                     </h1>
                     <p className="mt-4 max-w-[42ch] text-lead text-ink-soft lg:mt-6">
-                        Přijďte si odpočinout do studia obloženého dřevem. Nabízíme i&nbsp;stříhání
-                        a&nbsp;manikúru.
+                        Jsem Sára. Uvolněte u&nbsp;mě ztuhlá záda, nebo si dopřejte hodinu jen pro sebe.
                     </p>
                     <div id="hero-akce" className="mt-6 flex flex-wrap gap-3 lg:mt-9">
                         <BookLink className="grow sm:grow-0" />

@@ -18,7 +18,7 @@ export default function HaircutsPage() {
         <>
             <ServiceOpening
                 title={<>Kadeřnictví v&nbsp;Jaroměřicích nad&nbsp;Rokytnou</>}
-                lead={<>Stříháme klasicky, za sucha. Dámy, pány i&nbsp;děti.</>}
+                lead={<>Stříhám klasicky, za sucha. Dámy, pány i&nbsp;děti.</>}
                 order={servicePages.haircuts.order}
                 services={haircuts}
             />
@@ -30,7 +30,7 @@ export default function HaircutsPage() {
                     },
                     {
                         title: "Celá rodina najednou",
-                        text: "Když vás přijde víc, řekněte to při objednání. Domluvíme termíny hned za sebou, ať nemusíte jezdit dvakrát.",
+                        text: "Když vás přijde víc, řekněte to při objednání. Najdu vám termíny hned za sebou, ať nemusíte jezdit dvakrát.",
                     },
                 ]}
             />

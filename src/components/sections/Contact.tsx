@@ -9,7 +9,7 @@ export function Contact() {
         <section id="kontakt" className="section bg-linen">
             <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2 lg:gap-20">
                 <div>
-                    <h2 className="text-title">Kde nás najdete</h2>
+                    <h2 className="text-title">Kde mě najdete</h2>
                     <address className="mt-6 not-italic">
                         <p className="text-lead">
                             {site.address.street}

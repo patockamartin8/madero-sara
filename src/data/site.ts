@@ -13,21 +13,30 @@ export const site = {
     },
     geo: { lat: 49.099135815644864, lng: 15.886416741714585 },
     notino: "https://www.notino.cz/salony/masaze-a-maderoterapie-sara_1/",
+    /** Copied by hand from Notino, update it there first. */
+    rating: { value: "5,0", count: 8 },
 } as const;
 
-/** Services with a page of their own. They are ordered by phone or e-mail, not on Notino. */
+/** Services with a page of their own. Those with `order` are ordered by phone or e-mail, massages on Notino. */
 export const servicePages = {
+    maderotherapy: { path: "/maderoterapie", label: "Maderoterapie", order: null },
     haircuts: { path: "/kadernictvi", label: "Kadeřnictví", order: "Objednat stříhání" },
     nails: { path: "/nehty", label: "Nehty", order: "Objednat manikúru" },
 } as const;
 
 export const navLinks = [
-    { href: "/#maderoterapie", label: "Maderoterapie" },
+    { href: servicePages.maderotherapy.path, label: servicePages.maderotherapy.label },
     { href: "/#cenik", label: "Ceník masáží" },
     { href: servicePages.haircuts.path, label: servicePages.haircuts.label },
-    { href: servicePages.nails.path, label: servicePages.nails.label },
     { href: "/#kontakt", label: "Kontakt" },
 ] as const;
+
+/** Nails are only in the footer and on the home page, the main menu stays with the main services. */
+export const footerLinks = [
+    ...navLinks.slice(0, -1),
+    { href: servicePages.nails.path, label: servicePages.nails.label },
+    ...navLinks.slice(-1),
+];
 
 export type Treatment = {
     id: string;
@@ -43,7 +52,7 @@ export const treatments = {
         name: "Klasická masáž celého těla",
         minutes: 60,
         price: 690,
-        description: "Plošný tlak maséra, kterým se zpracovává celé tělo.",
+        description: "Hodina, při které povolí záda, nohy i ramena.",
     },
     neck: {
         id: "klasicka-sije",
@@ -51,7 +60,7 @@ export const treatments = {
         minutes: 30,
         price: 300,
         description:
-            "Stres se nejčastěji hromadí kolem krku a ramen. Masáž může pomoct od ztuhlých svalů i od bolesti hlavy spojené s napětím.",
+            "Pro ztuhlý krk a ramena, kde se napětí hromadí nejčastěji.",
     },
     chineseHead: {
         id: "cinska-hlava-sije",
@@ -59,7 +68,7 @@ export const treatments = {
         minutes: 30,
         price: 300,
         description:
-            "Akupresurní technika zaměřená na uvolnění napětí v oblasti hlavy, šíje a ramen. Pomáhá od stresu a bolestí hlavy.",
+            "Akupresurní technika pro hlavu, šíji a ramena. Hodí se po náročném dni, když potřebujete vypnout.",
     },
     maderotherapy: {
         id: "maderoterapie-cele-telo",
@@ -91,13 +100,13 @@ export const needs: { id: string; label: string; treatments: Treatment[]; reason
         id: "sije",
         label: "Ztuhlá šíje",
         treatments: [treatments.neck, treatments.chineseHead],
-        reason: "Obě uvolňují krk a ramena. Čínská masáž se navíc věnuje hlavě a pracuje s akupresurou.",
+        reason: "Obě se věnují krku a ramenům. Čínská masáž přidává hlavu a pracuje s akupresurou.",
     },
     {
         id: "telo",
         label: "Celé tělo",
         treatments: [treatments.wholeBody],
-        reason: "Hodina klasické masáže, při které se zpracuje celé tělo.",
+        reason: "Když vás netrápí jen jedno místo. Za hodinu se dostane na záda, nohy i ramena.",
     },
     {
         id: "celulitida",
@@ -109,7 +118,7 @@ export const needs: { id: string; label: string; treatments: Treatment[]; reason
         id: "odpocinek",
         label: "Odpočinek",
         treatments: [treatments.lavaStones],
-        reason: "Naše nejdelší masáž. Klasickou techniku doplňují horké lávové kameny.",
+        reason: "Nejdelší masáž v nabídce. Klasickou techniku doplňují horké lávové kameny.",
     },
 ];
 
@@ -138,7 +147,7 @@ export const nailCare: { name: string; price: number; summary?: string; descript
         name: "Odstranění materiálu",
         price: 0,
         description:
-            "Starý gel lak nemusíte odstraňovat doma. Řekněte nám o něm při objednání, ať na to počítáme s časem.",
+            "Starý gel lak nemusíte odstraňovat doma. Řekněte mi o něm při objednání, ať si na něj nechám čas.",
     },
     { name: "Oprava nehtu", price: 50 },
 ];

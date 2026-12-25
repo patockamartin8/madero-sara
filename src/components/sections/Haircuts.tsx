@@ -10,7 +10,7 @@ export function Haircuts() {
                     <div>
                         <h2 className="text-title">Kadeřnictví pro dámy, pány i&nbsp;děti</h2>
                         <p className="mt-5 max-w-[40ch] text-lead text-linen">
-                            Stříháme klasicky, za sucha. Objednat se můžete telefonicky nebo e-mailem.
+                            Stříhám klasicky, za sucha. Objednat se můžete telefonicky nebo e-mailem.
                         </p>
                         <Link
                             href={servicePages.haircuts.path}
