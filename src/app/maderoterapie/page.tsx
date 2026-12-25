@@ -20,7 +20,7 @@ export default function MaderotherapyPage() {
     return (
         <>
             <section className="bg-linen">
-                <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-10 pt-6 pb-12 md:grid-cols-[minmax(0,1fr)_20rem] md:items-center lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-20 lg:pt-10 lg:pb-24">
+                <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-7 pt-6 pb-10 md:grid-cols-[minmax(0,1fr)_20rem] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-20 lg:pt-10 lg:pb-24">
                     <div>
                         <h1 className="text-display max-lg:max-w-[17ch]">
                             Maderoterapie v&nbsp;Jaroměřicích nad&nbsp;Rokytnou
@@ -37,7 +37,7 @@ export default function MaderotherapyPage() {
                             <CallLink className="grow sm:grow-0" />
                         </div>
                     </div>
-                    <div className="relative aspect-3/4 w-full max-w-[26rem] overflow-hidden rounded-3xl shadow-[0_24px_48px_-24px_rgb(46_42_32/0.45)]">
+                    <div className="relative aspect-4/3 w-full max-w-[26rem] md:aspect-3/4 overflow-hidden rounded-3xl shadow-[0_24px_48px_-24px_rgb(46_42_32/0.45)]">
                         <Image
                             src={photo}
                             alt="Sára při maderoterapii masíruje dřevěným válečkem, vedle ní je vozík s dalšími nástroji"
@@ -45,7 +45,7 @@ export default function MaderotherapyPage() {
                             preload
                             fetchPriority="high"
                             sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 20rem, 92vw"
-                            className="object-cover"
+                            className="object-cover object-[50%_4%]"
                         />
                     </div>
                 </div>

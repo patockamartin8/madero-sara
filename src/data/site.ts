@@ -13,6 +13,9 @@ export const site = {
     },
     geo: { lat: 49.099135815644864, lng: 15.886416741714585 },
     notino: "https://www.notino.cz/salony/masaze-a-maderoterapie-sara_1/",
+    instagram: { label: "@sarinkamadero", href: "https://www.instagram.com/sarinkamadero/" },
+    /** Google Tag Manager container, it holds the Google Analytics tag. */
+    tagManager: "GTM-T2X2R7L8",
     /** Copied by hand from Notino, update it there first. */
     rating: { value: "5,0", count: 8 },
 } as const;
@@ -36,6 +39,7 @@ export const footerLinks = [
     ...navLinks.slice(0, -1),
     { href: servicePages.nails.path, label: servicePages.nails.label },
     ...navLinks.slice(-1),
+    { href: "/soukromi", label: "Soukromí a cookies" },
 ];
 
 export type Treatment = {
@@ -156,5 +160,6 @@ export const nailCare: { name: string; price: number; summary?: string; descript
 export const formatPrice = (price: number) => (price === 0 ? "zdarma" : `${price}\u00a0Kč`);
 export const formatMinutes = (minutes: number) => `${minutes}\u00a0min`;
 
-/** Czech typography: a one-letter preposition or conjunction never ends a line. */
-export const bindShortWords = (text: string) => text.replace(/(?<=^|\s)([ksvzouia]) /gi, "$1\u00a0");
+/** Czech typography: a one-letter preposition or conjunction never ends a line and "e-mail" never splits. */
+export const bindShortWords = (text: string) =>
+    text.replace(/(?<=^|\s)([ksvzouia]) /gi, "$1\u00a0").replace(/e-mail/g, "e-\u2060mail");

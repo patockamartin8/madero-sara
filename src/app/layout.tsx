@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ActionBar } from "@/components/layout/ActionBar";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { site } from "@/data/site";
 
@@ -36,6 +37,7 @@ export default function RootLayout({
                 <main>{children}</main>
                 <Footer />
                 <ActionBar />
+                <CookieConsent />
             </body>
         </html>
     );

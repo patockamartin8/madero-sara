@@ -17,10 +17,10 @@ export function ServiceOpening({ title, lead, order, services }: ServiceOpeningP
                     <h1 className="text-display max-lg:max-w-[17ch]">{title}</h1>
                     <p className="mt-4 max-w-[42ch] text-lead text-ink-soft lg:mt-6">{lead}</p>
                     <div id="hero-akce" className="mt-6 flex flex-wrap gap-3 lg:mt-9">
-                        <CallLink variant="primary" className="grow sm:grow-0">
+                        <CallLink variant="primary" className="grow max-sm:px-4 sm:grow-0">
                             {order}
                         </CallLink>
-                        <EmailLink className="grow sm:grow-0" />
+                        <EmailLink className="grow max-sm:px-4 sm:grow-0" />
                     </div>
                 </div>
 
