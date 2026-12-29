@@ -6,7 +6,7 @@ export function PriceList() {
         <section id="cenik" className="section">
             <div className="wrap lg:grid lg:grid-cols-[4fr_7fr] lg:gap-20">
                 <div className="lg:sticky lg:top-32 lg:self-start">
-                    <h2 className="text-title">Ceník masáží</h2>
+                    <h2 className="text-title">Ceník masáží a&nbsp;maderoterapie</h2>
                     <BookLink className="mt-8 max-lg:hidden" />
                 </div>
                 <div>

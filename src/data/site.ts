@@ -1,8 +1,8 @@
 export const site = {
     url: "https://masazesara.cz",
-    name: "Studio Sára",
-    /** Earlier names, kept for search engines; Notino still lists the studio under the second one. */
-    formerNames: ["Masáže Sára", "Masáže a Maderoterapie Sára"],
+    name: "Masáže Sára",
+    /** Tells search engines that the Notino listing is the same business. */
+    nameOnNotino: "Masáže a Maderoterapie Sára",
     owner: "Sára Patočková",
     phone: { label: "775 442 669", full: "+420 775 442 669", href: "tel:+420775442669" },
     email: { label: "maderosara@seznam.cz", href: "mailto:maderosara@seznam.cz" },
@@ -20,27 +20,16 @@ export const site = {
     rating: { value: "5,0", count: 8 },
 } as const;
 
-/** Services with a page of their own. Those with `order` are ordered by phone or e-mail, massages on Notino. */
-export const servicePages = {
-    maderotherapy: { path: "/maderoterapie", label: "Maderoterapie", order: null },
-    haircuts: { path: "/kadernictvi", label: "Kadeřnictví", order: "Objednat stříhání" },
-    nails: { path: "/nehty", label: "Nehty", order: "Objednat manikúru" },
-} as const;
+export const maderotherapyPath = "/maderoterapie";
 
 export const navLinks = [
-    { href: servicePages.maderotherapy.path, label: servicePages.maderotherapy.label },
-    { href: "/#cenik", label: "Ceník masáží" },
-    { href: servicePages.haircuts.path, label: servicePages.haircuts.label },
+    { href: maderotherapyPath, label: "Maderoterapie" },
+    { href: "/#masaze", label: "Masáže" },
+    { href: "/#cenik", label: "Ceník" },
     { href: "/#kontakt", label: "Kontakt" },
 ] as const;
 
-/** Nails are only in the footer and on the home page, the main menu stays with the main services. */
-export const footerLinks = [
-    ...navLinks.slice(0, -1),
-    { href: servicePages.nails.path, label: servicePages.nails.label },
-    ...navLinks.slice(-1),
-    { href: "/soukromi", label: "Soukromí a cookies" },
-];
+export const footerLinks = [...navLinks, { href: "/soukromi", label: "Soukromí a cookies" }];
 
 export type Treatment = {
     id: string;
@@ -92,11 +81,11 @@ export const treatments = {
 } satisfies Record<string, Treatment>;
 
 export const priceList: Treatment[] = [
-    treatments.neck,
-    treatments.chineseHead,
-    treatments.wholeBody,
     treatments.maderotherapy,
     treatments.lavaStones,
+    treatments.wholeBody,
+    treatments.neck,
+    treatments.chineseHead,
 ];
 
 export const needs: { id: string; label: string; treatments: Treatment[]; reason: string }[] = [
@@ -126,40 +115,9 @@ export const needs: { id: string; label: string; treatments: Treatment[]; reason
     },
 ];
 
-export const haircuts = [
-    { name: "Dámský střih, dlouhé vlasy", price: 220 },
-    { name: "Dámský střih, krátké vlasy", price: 190 },
-    { name: "Pánský střih", price: 180 },
-    { name: "Dětský střih", price: 150 },
-] as const;
-
-export const nailCare: { name: string; price: number; summary?: string; description?: string }[] = [
-    {
-        name: "Kombinovaná přístrojová manikúra",
-        price: 350,
-        summary: "Úprava nehtů a kůžičky přístrojem i ručními nástroji.",
-        description:
-            "Kůžička kolem nehtů se upraví jemnou frézkou a dočistí ručními nástroji. Nehty pak vypadají upraveně i bez laku.",
-    },
-    {
-        name: "Manikúra a gel lak",
-        price: 450,
-        summary: "Manikúra a k ní gel lak vytvrzený pod lampou.",
-        description: "Manikúra a k ní gel lak vytvrzený pod lampou.",
-    },
-    {
-        name: "Odstranění materiálu",
-        price: 0,
-        description:
-            "Starý gel lak nemusíte odstraňovat doma. Řekněte mi o něm při objednání, ať si na něj nechám čas.",
-    },
-    { name: "Oprava nehtu", price: 50 },
-];
-
 /** Non-breaking spaces keep "690 Kč" and "60 min" on one line. */
-export const formatPrice = (price: number) => (price === 0 ? "zdarma" : `${price}\u00a0Kč`);
+export const formatPrice = (price: number) => `${price}\u00a0Kč`;
 export const formatMinutes = (minutes: number) => `${minutes}\u00a0min`;
 
-/** Czech typography: a one-letter preposition or conjunction never ends a line and "e-mail" never splits. */
-export const bindShortWords = (text: string) =>
-    text.replace(/(?<=^|\s)([ksvzouia]) /gi, "$1\u00a0").replace(/e-mail/g, "e-\u2060mail");
+/** Czech typography: a one-letter preposition or conjunction never ends a line. */
+export const bindShortWords = (text: string) => text.replace(/(?<=^|\s)([ksvzouia]) /gi, "$1\u00a0");

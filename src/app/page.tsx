@@ -4,8 +4,6 @@ import { Rating } from "@/components/sections/Rating";
 import { TreatmentPicker } from "@/components/sections/TreatmentPicker";
 import { Maderotherapy } from "@/components/sections/Maderotherapy";
 import { PriceList } from "@/components/sections/PriceList";
-import { Haircuts } from "@/components/sections/Haircuts";
-import { Nails } from "@/components/sections/Nails";
 import { About } from "@/components/sections/About";
 import { BeforeVisit } from "@/components/sections/BeforeVisit";
 import { Contact } from "@/components/sections/Contact";
@@ -23,11 +21,9 @@ export default function Home() {
             <Hero />
             <Rating className="pb-8 lg:pb-12" />
             <About />
-            <TreatmentPicker />
             <Maderotherapy />
+            <TreatmentPicker />
             <PriceList />
-            <Haircuts />
-            <Nails />
             <BeforeVisit />
             <Contact />
         </>

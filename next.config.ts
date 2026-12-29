@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
                 destination: "https://masazesara.cz/:path*",
                 permanent: true,
             },
+            // Haircuts and nails are no longer offered, old links lead to the massages.
+            { source: "/:service(kadernictvi|nehty)", destination: "/", permanent: true },
         ];
     },
 };

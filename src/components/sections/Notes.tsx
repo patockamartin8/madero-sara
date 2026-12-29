@@ -1,9 +1,9 @@
 import { bindShortWords } from "@/data/site";
 
-/** Short answers two in a row, shown above "Než přijdete" on the service pages. */
+/** Short answers two in a row. */
 export function Notes({ notes }: { notes: { title: string; text: string }[] }) {
     return (
-        <section className="section pb-0">
+        <section className="section">
             <div className="wrap grid gap-12 md:grid-cols-2 md:gap-10 lg:gap-20">
                 {notes.map((note) => (
                     <div key={note.title}>

@@ -4,14 +4,14 @@ import { Contact } from "@/components/sections/Contact";
 import { Notes } from "@/components/sections/Notes";
 import { Rating } from "@/components/sections/Rating";
 import { BookLink, CallLink } from "@/components/ui/Actions";
-import { formatMinutes, formatPrice, servicePages, treatments } from "@/data/site";
+import { formatMinutes, formatPrice, maderotherapyPath, treatments } from "@/data/site";
 import photo from "@/images/sara.webp";
 import { pageMetadata } from "@/lib/metadata";
 
 const { minutes, price } = treatments.maderotherapy;
 
 export const metadata = pageMetadata({
-    path: servicePages.maderotherapy.path,
+    path: maderotherapyPath,
     title: "Maderoterapie Jaroměřice nad Rokytnou",
     description: `Masáž celého těla dřevěnými zvony a válečky v Jaroměřicích nad Rokytnou, ${minutes} minut za ${price} Kč. Jak maderoterapie probíhá a pro koho není vhodná.`,
 });
@@ -71,7 +71,7 @@ export default function MaderotherapyPage() {
                     },
                 ]}
             />
-            <BeforeVisit booking="Masáž si rezervujete na Notinu nebo telefonicky." />
+            <BeforeVisit />
             <Contact />
         </>
     );
