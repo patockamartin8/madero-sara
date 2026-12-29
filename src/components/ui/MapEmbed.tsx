@@ -16,7 +16,7 @@ export function MapEmbed() {
             {loaded ? (
                 <iframe
                     src={src}
-                    title="Mapa: Studio Sára, Březinova 869, Jaroměřice nad Rokytnou"
+                    title="Mapa: Masáže Sára, Březinova 869, Jaroměřice nad Rokytnou"
                     allowFullScreen
                     className="h-full min-h-72 w-full border-0 lg:min-h-[28rem]"
                 />

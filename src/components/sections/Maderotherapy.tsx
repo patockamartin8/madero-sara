@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookLink } from "@/components/ui/Actions";
-import { formatMinutes, formatPrice, servicePages, treatments } from "@/data/site";
+import { formatMinutes, formatPrice, maderotherapyPath, treatments } from "@/data/site";
 import photo from "@/images/studio-cele.webp";
 
 const { minutes, price } = treatments.maderotherapy;
@@ -23,7 +23,7 @@ export function Maderotherapy() {
                     <h2 className="text-title">Maderoterapie je masáž dřevěnými nástroji</h2>
                     <p className="mt-5 max-w-[46ch] text-lead text-ink-soft">
                         Pracuji se zvony a&nbsp;válečky a&nbsp;kombinuji klasickou a&nbsp;brazilskou techniku.
-                        Zaměřuji se hlavně na projevy celulitidy.
+                        Zaměřuji se hlavně na projevy celulitidy a&nbsp;pokožka po ní může působit pevněji.
                     </p>
                     <p className="mt-6 text-2xl font-semibold tracking-tight tabular-nums lg:text-3xl">
                         {formatMinutes(minutes)} za {formatPrice(price)}
@@ -31,7 +31,7 @@ export function Maderotherapy() {
                     <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-8">
                         <BookLink className="grow sm:grow-0" />
                         <Link
-                            href={servicePages.maderotherapy.path}
+                            href={maderotherapyPath}
                             className="inline-flex min-h-12 items-center text-lg font-semibold underline decoration-honey-deep decoration-2 underline-offset-8 transition-colors hover:text-sage max-sm:w-full"
                         >
                             Více o&nbsp;maderoterapii

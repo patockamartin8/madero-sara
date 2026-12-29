@@ -10,7 +10,7 @@ export function Hero() {
                 <div className="relative aspect-4/3 max-h-[max(10rem,100svh-27rem)] w-full overflow-hidden rounded-3xl shadow-[0_24px_48px_-24px_rgb(46_42_32/0.45)] lg:order-last lg:max-h-none">
                     <Image
                         src={photo}
-                        alt="Studio Sára: masážní lehátko s dřevěnými nástroji, dřevěné obložení, krb a dvě křesla"
+                        alt="Studio Masáže Sára: masážní lehátko s dřevěnými nástroji, dřevěné obložení, krb a dvě křesla"
                         fill
                         preload
                         fetchPriority="high"

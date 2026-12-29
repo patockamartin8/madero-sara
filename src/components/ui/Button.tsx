@@ -3,7 +3,6 @@ import type { ComponentProps } from "react";
 const variants = {
     primary: "bg-honey text-ink hover:bg-honey-deep",
     outline: "text-ink ring-2 ring-inset ring-sage hover:bg-sage hover:text-paper",
-    onDark: "text-paper ring-2 ring-inset ring-paper/60 hover:bg-paper hover:text-ink hover:ring-paper",
 } as const;
 
 type ButtonLinkProps = ComponentProps<"a"> & { variant?: keyof typeof variants };

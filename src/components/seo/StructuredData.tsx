@@ -1,20 +1,6 @@
-import { haircuts, nailCare, priceList, servicePages, site } from "@/data/site";
+import { priceList, site } from "@/data/site";
 
-type Service = { name: string; price: number; description?: string };
-
-const catalog = (name: string, path: string, services: readonly Service[]) => ({
-    "@type": "OfferCatalog",
-    name,
-    url: `${site.url}${path}`,
-    itemListElement: services.map((service) => ({
-        "@type": "Offer",
-        price: service.price,
-        priceCurrency: "CZK",
-        itemOffered: { "@type": "Service", name: service.name, description: service.description },
-    })),
-});
-
-const prices = [...priceList, ...haircuts, ...nailCare].map((service) => service.price).filter(Boolean);
+const prices = priceList.map((treatment) => treatment.price);
 const home = `${site.url}/`;
 
 export function StructuredData() {
@@ -26,19 +12,19 @@ export function StructuredData() {
                 "@type": "WebSite",
                 "@id": `${home}#website`,
                 name: site.name,
-                alternateName: site.formerNames,
+                alternateName: site.nameOnNotino,
                 url: home,
                 inLanguage: "cs",
                 publisher: { "@id": `${home}#business` },
             },
             {
                 // schema.org has no type for a massage studio, so the general one covers it.
-                "@type": ["HealthAndBeautyBusiness", "HairSalon", "NailSalon"],
+                "@type": "HealthAndBeautyBusiness",
                 "@id": `${home}#business`,
                 name: site.name,
-                alternateName: site.formerNames,
+                alternateName: site.nameOnNotino,
                 description:
-                    "Masáže, maderoterapie, stříhání a manikúra s gel lakem v Jaroměřicích nad Rokytnou. Termíny po domluvě.",
+                    "Maderoterapie, klasické masáže a masáže lávovými kameny v Jaroměřicích nad Rokytnou. Termíny po domluvě.",
                 url: home,
                 telephone: site.phone.href.replace("tel:", ""),
                 email: site.email.label,
@@ -57,12 +43,14 @@ export function StructuredData() {
                 paymentAccepted: "Hotově, QR platba",
                 hasOfferCatalog: {
                     "@type": "OfferCatalog",
-                    name: "Služby a ceny",
-                    itemListElement: [
-                        catalog("Masáže", "/#cenik", priceList),
-                        catalog("Kadeřnictví", servicePages.haircuts.path, haircuts),
-                        catalog("Manikúra a gel lak", servicePages.nails.path, nailCare),
-                    ],
+                    name: "Masáže a maderoterapie",
+                    url: `${home}#cenik`,
+                    itemListElement: priceList.map((treatment) => ({
+                        "@type": "Offer",
+                        price: treatment.price,
+                        priceCurrency: "CZK",
+                        itemOffered: { "@type": "Service", name: treatment.name, description: treatment.description },
+                    })),
                 },
                 sameAs: [site.notino, site.instagram.href],
             },

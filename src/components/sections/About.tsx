@@ -21,8 +21,8 @@ export function About() {
                     <h2 className="text-title">Kdo vás bude masírovat</h2>
                     <div className="col-span-2 md:mt-5">
                         <p className="max-w-[44ch] text-lead text-linen">
-                            Jmenuji se {site.owner}. V&nbsp;Jaroměřicích nad&nbsp;Rokytnou dělám masáže, maderoterapii
-                            i&nbsp;stříhání.
+                            Jmenuji se {site.owner}. V&nbsp;Jaroměřicích nad&nbsp;Rokytnou dělám maderoterapii, klasické
+                            masáže i&nbsp;masáže lávovými kameny.
                         </p>
                         <p className="mt-4 max-w-[44ch] text-lead text-linen">
                             Nevíte, kterou masáž vybrat? Zavolejte mi a&nbsp;poradím vám.

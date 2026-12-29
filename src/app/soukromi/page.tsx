@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
     path: "/soukromi",
     title: "Soukromí a cookies",
-    description: "Jaké cookies web Studia Sára používá, co měří Google Analytics a jak souhlas kdykoliv změnit.",
+    description: "Jaké cookies používá web Masáže Sára, co měří Google Analytics a jak souhlas kdykoliv změnit.",
 });
 
 const link = "underline decoration-honey-deep decoration-2 underline-offset-4";
