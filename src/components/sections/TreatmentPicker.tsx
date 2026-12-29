@@ -19,7 +19,7 @@ export function TreatmentPicker() {
                         {needs.map((item) => (
                             <label
                                 key={item.id}
-                                className="flex min-h-16 items-center justify-center rounded-2xl bg-linen px-3 py-3 text-center text-lg leading-tight font-medium transition-colors hover:bg-[#e8d8bb] has-checked:bg-moss has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-sage lg:min-h-20 lg:text-xl"
+                                className="flex min-h-16 items-center justify-center rounded-2xl bg-blush px-3 py-3 text-center text-lg leading-tight font-medium transition-colors hover:bg-blush-deep has-checked:bg-plum has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-mauve lg:min-h-20 lg:text-xl"
                             >
                                 <input
                                     type="radio"
@@ -43,7 +43,7 @@ export function TreatmentPicker() {
                                     <h3 className="text-2xl leading-tight font-semibold tracking-tight lg:text-4xl">
                                         {treatment.name}
                                     </h3>
-                                    <p className="mt-1.5 text-xl font-medium text-sage tabular-nums lg:text-2xl">
+                                    <p className="mt-1.5 text-xl font-medium text-mauve tabular-nums lg:text-2xl">
                                         {formatMinutes(treatment.minutes)} za {formatPrice(treatment.price)}
                                     </p>
                                 </li>

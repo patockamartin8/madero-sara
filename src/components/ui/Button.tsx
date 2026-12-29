@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
 
 const variants = {
-    primary: "bg-honey text-ink hover:bg-honey-deep",
-    outline: "text-ink ring-2 ring-inset ring-sage hover:bg-sage hover:text-paper",
+    primary: "bg-clay text-ink hover:bg-clay-deep",
+    outline: "text-ink ring-2 ring-inset ring-mauve hover:bg-mauve hover:text-paper",
 } as const;
 
 type ButtonLinkProps = ComponentProps<"a"> & { variant?: keyof typeof variants };

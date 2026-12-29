@@ -25,10 +25,10 @@ const look = {
     tint: 0.38, // how far colours move to the palette below
     glow: 0.16, // soft light over the whites
     palette: [
-        [0, "#3f4030"],
-        [0.35, "#a07a48"],
-        [0.7, "#e8cda0"],
-        [1, "#fdf8ee"],
+        [0, "#402f36"],
+        [0.35, "#a1765a"],
+        [0.7, "#ebcfbb"],
+        [1, "#fdf7f3"],
     ],
 };
 

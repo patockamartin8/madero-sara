@@ -49,11 +49,11 @@ export function CookieConsent() {
     return (
         <section
             aria-label="Souhlas s cookies"
-            className="fixed inset-x-0 bottom-0 z-40 bg-paper px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-10px_28px_-12px_rgb(46_42_32/0.4)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md sm:rounded-3xl sm:p-6"
+            className="fixed inset-x-0 bottom-0 z-40 bg-paper px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-10px_28px_-12px_rgb(47_32_41/0.4)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md sm:rounded-3xl sm:p-6"
         >
             <p className="text-base leading-snug">
                 Můžu pomocí cookies od Googlu měřit, co lidi na webu zajímá?{" "}
-                <Link href="/soukromi" className="py-3.5 underline decoration-honey-deep decoration-2 underline-offset-4">
+                <Link href="/soukromi" className="py-3.5 underline decoration-clay-deep decoration-2 underline-offset-4">
                     Podrobnosti
                 </Link>
             </p>

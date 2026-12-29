@@ -36,7 +36,7 @@ export function InstagramLink({ className = "", children = site.instagram.label 
             href={site.instagram.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex min-h-12 items-center gap-2.5 font-medium underline decoration-honey decoration-2 underline-offset-[0.3em] transition-colors ${className}`}
+            className={`inline-flex min-h-12 items-center gap-2.5 font-medium underline decoration-clay decoration-2 underline-offset-[0.3em] transition-colors ${className}`}
         >
             <Instagram aria-hidden size={22} strokeWidth={2} className="shrink-0" />
             {children}

@@ -23,7 +23,7 @@ export function Header() {
     }, [open]);
 
     return (
-        <header className="relative z-30 bg-linen lg:sticky lg:top-0">
+        <header className="relative z-30 bg-blush lg:sticky lg:top-0">
             <div className="wrap flex min-h-16 flex-wrap items-center justify-between gap-x-6 lg:min-h-20">
                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full link also scrolls to the top */}
                 <a href="/" className="-my-1 py-2.5 text-xl font-semibold tracking-tight lg:text-2xl">
@@ -36,7 +36,7 @@ export function Header() {
                             key={link.href}
                             href={link.href}
                             aria-current={link.href === pathname ? "page" : undefined}
-                            className="py-3 font-medium underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:decoration-honey-deep aria-[current=page]:decoration-honey-deep"
+                            className="py-3 font-medium underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:decoration-clay-deep aria-[current=page]:decoration-clay-deep"
                         >
                             {link.label}
                         </Link>
@@ -60,7 +60,7 @@ export function Header() {
                 id="mobilni-menu"
                 aria-label="Mobilní navigace"
                 hidden={!open}
-                className="absolute inset-x-0 top-full bg-linen pb-6 shadow-[0_24px_32px_-20px_rgb(46_42_32/0.35)] lg:hidden"
+                className="absolute inset-x-0 top-full bg-blush pb-6 shadow-[0_24px_32px_-20px_rgb(47_32_41/0.35)] lg:hidden"
             >
                 <ul className="wrap">
                     {navLinks.map((link) => (
@@ -69,7 +69,7 @@ export function Header() {
                                 href={link.href}
                                 aria-current={link.href === pathname ? "page" : undefined}
                                 onClick={() => setOpen(false)}
-                                className="flex min-h-14 items-center text-2xl font-medium underline decoration-transparent decoration-2 underline-offset-8 aria-[current=page]:decoration-honey-deep"
+                                className="flex min-h-14 items-center text-2xl font-medium underline decoration-transparent decoration-2 underline-offset-8 aria-[current=page]:decoration-clay-deep"
                             >
                                 {link.label}
                             </Link>
