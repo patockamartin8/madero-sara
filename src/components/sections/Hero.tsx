@@ -4,10 +4,10 @@ import photo from "@/images/studio.webp";
 
 export function Hero() {
     return (
-        <section className="bg-linen">
+        <section className="bg-blush">
             <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-y-6 pt-2 pb-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-x-14 lg:pt-10 lg:pb-24">
                 {/* On short phones the photo gives way so the buttons stay in the first view. */}
-                <div className="relative aspect-4/3 max-h-[max(10rem,100svh-27rem)] w-full overflow-hidden rounded-3xl shadow-[0_24px_48px_-24px_rgb(46_42_32/0.45)] lg:order-last lg:max-h-none">
+                <div className="relative aspect-4/3 max-h-[max(10rem,100svh-27rem)] w-full overflow-hidden rounded-3xl shadow-[0_24px_48px_-24px_rgb(47_32_41/0.45)] lg:order-last lg:max-h-none">
                     <Image
                         src={photo}
                         alt="Studio Masáže Sára: masážní lehátko s dřevěnými nástroji, dřevěné obložení, krb a dvě křesla"

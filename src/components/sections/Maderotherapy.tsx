@@ -8,7 +8,7 @@ const { minutes, price } = treatments.maderotherapy;
 
 export function Maderotherapy() {
     return (
-        <section id="maderoterapie" className="section bg-linen">
+        <section id="maderoterapie" className="section bg-blush">
             <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2 md:items-center md:gap-10 lg:grid-cols-[6fr_5fr] lg:gap-20">
                 <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
                     <Image
@@ -32,7 +32,7 @@ export function Maderotherapy() {
                         <BookLink className="grow sm:grow-0" />
                         <Link
                             href={maderotherapyPath}
-                            className="inline-flex min-h-12 items-center text-lg font-semibold underline decoration-honey-deep decoration-2 underline-offset-8 transition-colors hover:text-sage max-sm:w-full"
+                            className="inline-flex min-h-12 items-center text-lg font-semibold underline decoration-clay-deep decoration-2 underline-offset-8 transition-colors hover:text-mauve max-sm:w-full"
                         >
                             Více o&nbsp;maderoterapii
                         </Link>

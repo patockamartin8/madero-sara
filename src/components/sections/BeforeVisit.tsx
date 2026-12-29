@@ -12,14 +12,14 @@ const facts = [
 
 export function BeforeVisit() {
     return (
-        <section className="section on-dark bg-moss text-paper">
+        <section className="section on-dark bg-plum text-paper">
             <div className="wrap lg:grid lg:grid-cols-[4fr_7fr] lg:gap-20">
                 <h2 className="text-title">Než přijdete na masáž</h2>
                 <dl className="mt-8 grid gap-7 lg:mt-1 lg:gap-9">
                     {facts.map((fact) => (
                         <div key={fact.term} className="lg:grid lg:grid-cols-[11rem_1fr]">
                             <dt className="text-xl font-semibold tracking-tight lg:text-2xl">{fact.term}</dt>
-                            <dd className="mt-1 max-w-[44ch] text-lead text-linen lg:mt-0">{bindShortWords(fact.detail)}</dd>
+                            <dd className="mt-1 max-w-[44ch] text-lead text-blush lg:mt-0">{bindShortWords(fact.detail)}</dd>
                         </div>
                     ))}
                 </dl>

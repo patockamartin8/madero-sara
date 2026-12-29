@@ -19,7 +19,7 @@ export function PriceList() {
                                 <p className="text-right text-xl leading-snug font-semibold tabular-nums lg:text-2xl">
                                     {formatPrice(treatment.price)}
                                 </p>
-                                <p className="col-span-2 font-medium text-sage">{formatMinutes(treatment.minutes)}</p>
+                                <p className="col-span-2 font-medium text-mauve">{formatMinutes(treatment.minutes)}</p>
                                 <p className="col-span-2 mt-1 max-w-[56ch] text-ink-soft">
                                     {bindShortWords(treatment.description)}
                                 </p>

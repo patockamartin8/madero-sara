@@ -24,7 +24,7 @@ export function ActionBar() {
             inert={!visible}
             role="group"
             aria-label="Rychlé objednání"
-            className={`fixed inset-x-0 bottom-0 z-20 flex flex-wrap gap-2.5 bg-paper px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-10px_28px_-12px_rgb(46_42_32/0.3)] transition-[translate,visibility] duration-300 ease-settle motion-reduce:transition-none lg:hidden ${visible ? "visible translate-y-0" : "invisible translate-y-full"}`}
+            className={`fixed inset-x-0 bottom-0 z-20 flex flex-wrap gap-2.5 bg-paper px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-10px_28px_-12px_rgb(47_32_41/0.3)] transition-[translate,visibility] duration-300 ease-settle motion-reduce:transition-none lg:hidden ${visible ? "visible translate-y-0" : "invisible translate-y-full"}`}
         >
             <BookLink className="grow-3 px-3" />
             <CallLink className="grow-2 px-3" />

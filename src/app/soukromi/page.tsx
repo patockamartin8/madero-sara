@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
     description: "Jaké cookies používá web Masáže Sára, co měří Google Analytics a jak souhlas kdykoliv změnit.",
 });
 
-const link = "underline decoration-honey-deep decoration-2 underline-offset-4";
+const link = "underline decoration-clay-deep decoration-2 underline-offset-4";
 
 const topics = [
     {

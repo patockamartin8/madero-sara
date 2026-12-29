@@ -5,14 +5,15 @@
 }
 
 @theme {
-  --color-paper: #faf6ef;
-  --color-linen: #f0e4cf;
-  --color-honey: #e3ac55;
-  --color-honey-deep: #d69b3f;
-  --color-sage: #5e6b4c;
-  --color-moss: #3f4a33;
-  --color-ink: #2e2a20;
-  --color-ink-soft: #635b49;
+  --color-paper: #fcf8f6;
+  --color-blush: #f4e3de;
+  --color-blush-deep: #e8d2cb;
+  --color-clay: #e2a594;
+  --color-clay-deep: #c98472;
+  --color-mauve: #7b4a63;
+  --color-plum: #4a2c40;
+  --color-ink: #2f2029;
+  --color-ink-soft: #69545f;
 
   --text-display: min(clamp(2.125rem, 1.5rem + 2.4vw, 3.875rem), 11vw);
   --text-display--line-height: 1.06;
@@ -78,13 +79,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-sage);
+    outline: 3px solid var(--color-mauve);
     outline-offset: 3px;
   }
 
   ::selection {
     color: var(--color-ink);
-    background: var(--color-honey);
+    background: var(--color-clay);
   }
 
   /* Height of the sticky header, so an anchor lands right below it. */
@@ -112,9 +113,9 @@
   padding-block: clamp(3rem, 9vw, 8rem);
 }
 
-/* Light ring on the dark sage sections. */
+/* Light ring on the dark plum sections. */
 @utility on-dark {
   & :focus-visible {
-    outline-color: var(--color-honey);
+    outline-color: var(--color-clay);
   }
 }
